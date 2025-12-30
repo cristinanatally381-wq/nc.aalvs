@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nc.alvs</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0b0f1a;
+  color: cyan;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+}
+
+#title {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+#target {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid cyan;
+  border-radius: 50%;
+  box-shadow: 0 0 12px cyan;
+}
+
+#cross {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#cross::before,
+#cross::after {
+  content: '';
+  position: absolute;
+  background: cyan;
+}
+
+#cross::before {
+  width: 28px;
+  height: 2px;
+  top: 13px;
+}
+
+#cross::after {
+  width: 2px;
+  height: 28px;
+  left: 13px;
+}
+
+#gameover {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  background: cyan;
+  color: black;
+  font-size: 16px;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="top">
+  <div id="title">nc.alvs</div>
+  <div>Pontos: <span id="score">0</span></div>
+  <div>Tempo: <span id="time">30</span></div>
+</div>
+
+<div id="target"></div>
+<div id="cross"></div>
+
+<div id="gameover">
+  <h2>Treino Finalizado</h2>
+  <p>Pontuação: <span id="final"></span></p>
+  <br>
+  <button onclick="start()">Reiniciar</button>
+</div>
+
+<script>
+let score = 0;
+let time = 30;
+let timer;
+const target = document.getElementById("target");
+
+function moveTarget() {
+  const x = Math.random() * (window.innerWidth - 60);
+  const y = Math.random() * (window.innerHeight - 140) + 80;
+  target.style.left = x + "px";
+  target.style.top = y + "px";
+}
+
+target.onclick = () => {
+  if (time <= 0) return;
+  score++;
+  document.getElementById("score").innerText = score;
+  moveTarget();
+};
+
+function start() {
+  score = 0;
+  time = 30;
+  document.getElementById("score").innerText = score;
+  document.getElementById("time").innerText = time;
+  document.getElementById("gameover").style.display = "none";
+  moveTarget();
+
+  clearInterval(timer);
+  timer = setInterval(() => {
+    time--;
+    document.getElementById("time").innerText = time;
+    if (time <= 0) end();
+  }, 1000);
+}
+
+function end() {
+  clearInterval(timer);
+  document.getElementById("final").innerText = score;
+  document.getElementById("gameover").style.display = "flex";
+}
+
+start();
+</script>
+
+</body>
+</html>
